@@ -4,6 +4,7 @@
 #include <ctime>
 #include <iostream>
 
+#include "Consola.h"
 #include "Exceptii.h"
 
 namespace motor {
@@ -30,7 +31,8 @@ void Logger::actualizare(const Eveniment& ev) {
 
 // ----- LoggerConsola -------------------------------------------------------
 void LoggerConsola::scrieMesaj(const std::string& mesaj) {
-    std::cout << mesaj << '\n';
+    // Afisare discreta (gri), ca un jurnal de sistem subtil sub rezultate.
+    std::cout << consola::gri() << "  " << mesaj << consola::reset() << '\n';
 }
 
 // ----- LoggerFisier --------------------------------------------------------

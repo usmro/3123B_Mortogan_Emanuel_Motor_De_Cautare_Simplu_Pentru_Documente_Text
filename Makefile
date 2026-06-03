@@ -4,7 +4,7 @@
 # ============================================================================
 
 CXX      := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
+CXXFLAGS := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -MMD -MP
 BUILD    := build
 
 # Sursele bibliotecii (toate din src/, mai putin main.cpp).
@@ -52,3 +52,7 @@ run: $(APP)
 clean:
 	rm -rf $(BUILD)
 	@echo "==> Curatat."
+
+# Include dependentele de headere generate automat (-MMD). Astfel, o
+# modificare intr-un fisier .h declanseaza recompilarea fisierelor afectate.
+-include $(BUILD)/*.d

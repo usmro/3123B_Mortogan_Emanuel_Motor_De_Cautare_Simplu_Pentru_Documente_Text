@@ -59,6 +59,13 @@ Ierarhie: `EroareMotor : std::runtime_error`, iar `EroareFisier`,
 `EroareDirector`, `EroareCautare` derivă din `EroareMotor`. Codul client poate
 prinde specific sau generic (`catch (const EroareMotor&)`).
 
+### 2.9. `Consola` (`include/Consola.h`)
+Modul header-only pentru interfața de consolă: culori ANSI, casete desenate cu
+caractere Unicode (box-drawing) și funcții de aliniere care țin cont de UTF-8
+(diacriticele ocupă o singură coloană). Culorile se activează doar dacă ieșirea
+este un terminal real (`isatty`) și se pot controla prin variabilele de mediu
+`NO_COLOR` (dezactivare) și `CLICOLOR_FORCE` (forțare).
+
 ## 3. Diagrame UML (simplificate)
 
 ### 3.1. Diagrama de clase (relații principale)
@@ -134,7 +141,51 @@ SearchEngine --> Utilizator: vector<const Document*>
 - **Doi loggeri simultan** — același eveniment poate ajunge la consolă și în
   fișier, demonstrând extensibilitatea pattern-ului Observer.
 
-## 6. Posibile îmbunătățiri
+## 6. Interfața de consolă (comenzi și opțiuni)
+
+### 6.1. Lansarea aplicației
+```bash
+./build/motor [director]      # director implicit: "documente"
+# sau prin Makefile:
+make run                      # echivalent cu ./build/motor documente
+```
+Argumentul opțional este directorul din care se încarcă fișierele `.txt`.
+
+La pornire, aplicația: (1) afișează un banner, (2) încarcă documentele și
+construiește indexul, (3) afișează o linie de status (număr documente / cuvinte
+distincte / stop-words activ) și (4) afișează meniul de comenzi. Apoi apare
+promptul interactiv `cautare ▸`.
+
+### 6.2. Comenzile disponibile la prompt
+
+| Comandă               | Descriere / opțiuni                                       |
+|-----------------------|-----------------------------------------------------------|
+| `cuvant`              | Căutare simplă: documentele care conțin acel cuvânt.      |
+| `AND cuv1 cuv2 ...`   | Intersecție: documente care conțin **TOATE** cuvintele.   |
+| `OR cuv1 cuv2 ...`    | Reuniune: documente care conțin **cel puțin un** cuvânt.  |
+| `:lista`              | Listează documentele indexate (nume + cale).              |
+| `:stats`              | Afișează statistici despre index.                         |
+| `:meniu`              | Reafișează meniul de comenzi (alias: `:ajutor`).          |
+| `:clear`              | Curăță ecranul și reafișează banner-ul.                   |
+| `:iesire`             | Închide programul (alias: `:quit`, `:exit`).              |
+
+Observații:
+- Căutarea este *case-insensitive* (`Mere` = `mere`).
+- Stop-words ("și", "în", ...) sunt ignorate la indexare, deci căutarea lor nu
+  întoarce rezultate.
+- Fiecare căutare este înregistrată de `Logger` la consolă (linie gri, discretă)
+  și în fișierul `cautari.log`.
+
+### 6.3. Opțiuni de culoare (variabile de mediu)
+| Variabilă          | Efect                                                       |
+|--------------------|-------------------------------------------------------------|
+| `NO_COLOR=1`       | Dezactivează complet culorile.                              |
+| `CLICOLOR_FORCE=1` | Forțează culorile chiar și când ieșirea e redirecționată.   |
+
+Implicit, culorile sunt active doar într-un terminal real; la redirecționarea
+în fișier sau prin pipe, ele se dezactivează automat (fără coduri reziduale).
+
+## 7. Posibile îmbunătățiri
 - **Ranking de relevanță** (ex: TF-IDF) în loc de potrivire binară.
 - **Persistarea indexului** pe disc, pentru a evita reindexarea la fiecare rulare.
 - **Căutare cu fraze exacte** și operatorul `NOT`.

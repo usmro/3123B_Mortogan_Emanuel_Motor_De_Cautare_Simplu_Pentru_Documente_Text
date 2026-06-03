@@ -41,6 +41,7 @@ Cerințe **facultative** (toate implementate):
 ```
 motor-cautare/
 ├── include/        # Fișiere header (interfețe clase)
+│   ├── Consola.h   # culori ANSI + casete pentru interfață
 │   ├── Document.h
 │   ├── Exceptii.h
 │   ├── Index.h
@@ -93,18 +94,32 @@ g++ -std=c++17 -Iinclude src/*.cpp -o motor
 ```
 
 ## Folosire
-La pornire, programul încarcă toate fișierele `.txt` din directorul dat ca
-argument (implicit `documente`) și construiește indexul. Apoi acceptă comenzi:
+La pornire, programul afișează un banner, încarcă toate fișierele `.txt` din
+directorul dat ca argument (implicit `documente`), construiește indexul și
+afișează un meniu cu toate comenzile. Apoi acceptă, la promptul `cautare ▸`:
 
-```
-> mere                 # căutare simplă a unui cuvânt
-> AND mere pere        # documente care conțin TOATE cuvintele
-> OR mere pere         # documente care conțin CEL PUȚIN UN cuvânt
-> :ajutor              # afișează ajutorul
-> :iesire              # închide programul
-```
+| Comandă              | Ce face                                              |
+|----------------------|------------------------------------------------------|
+| `cuvant`             | Caută documentele care conțin acel cuvânt            |
+| `AND cuv1 cuv2 ...`  | Documente care conțin **TOATE** cuvintele            |
+| `OR cuv1 cuv2 ...`   | Documente care conțin **CEL PUȚIN UN** cuvânt        |
+| `:lista`             | Afișează documentele indexate                        |
+| `:stats`             | Statistici despre index (nr. documente / cuvinte)    |
+| `:meniu`             | Reafișează meniul de comenzi                         |
+| `:clear`             | Curăță ecranul și reafișează banner-ul               |
+| `:iesire`            | Închide programul                                    |
 
-Fiecare căutare este afișată la consolă și salvată în fișierul `cautari.log`.
+Fiecare căutare este afișată discret (gri) ca linie de jurnal și salvată în
+fișierul `cautari.log`.
+
+### Culori
+Interfața folosește culori ANSI automat când rulează într-un terminal. Le poți
+controla prin variabile de mediu:
+```bash
+NO_COLOR=1 ./build/motor documente        # dezactivează culorile
+CLICOLOR_FORCE=1 ./build/motor | less -R  # forțează culorile chiar și prin pipe
+```
+Când output-ul e redirecționat într-un fișier, culorile se dezactivează singure.
 
 ## Testare
 Testele acoperă: tokenizarea, template-ul `alatura`, `StopWords`, `Index`,
