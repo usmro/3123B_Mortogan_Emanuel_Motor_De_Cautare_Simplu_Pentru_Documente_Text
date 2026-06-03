@@ -1,0 +1,2 @@
+Design pattern-ul Observer permite notificarea automata a observatorilor.
+Un Logger poate inregistra fiecare cautare efectuata in motor.

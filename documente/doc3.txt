@@ -1,0 +1,2 @@
+Sabloanele STL precum map, set si vector sunt foarte utile.
+Exceptiile ajuta la tratarea erorilor. Pere verzi in livada.

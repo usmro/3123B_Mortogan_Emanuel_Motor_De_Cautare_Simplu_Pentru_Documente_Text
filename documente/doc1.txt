@@ -1,0 +1,2 @@
+Programarea orientata pe obiecte in C++ foloseste clase si obiecte.
+Mostenirea si polimorfismul sunt concepte cheie. Mere si pere in livada.

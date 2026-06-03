@@ -1,0 +1,3 @@
+Un motor de cautare indexeaza cuvinte din documente text.
+Indexul invers asociaza fiecare cuvant cu documentele in care apare.
+Mere coapte si dulci se gasesc in cos.
